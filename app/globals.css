@@ -1,26 +1,112 @@
 @import "tailwindcss";
 
+@theme {
+  /* Sage Green – primary brand color */
+  --color-sage-50: #f2f7f5;
+  --color-sage-100: #d9ece4;
+  --color-sage-200: #b3d9c9;
+  --color-sage-300: #82bfa6;
+  --color-sage-400: #52a083;
+  --color-sage-500: #3a8569;
+  --color-sage-600: #2d6b54;
+  --color-sage-700: #225140;
+  --color-sage-800: #17382c;
+  --color-sage-900: #0d2019;
+
+  /* Bloom Peach – accent */
+  --color-bloom-50: #fef7f2;
+  --color-bloom-100: #fde9d8;
+  --color-bloom-200: #fad0ae;
+  --color-bloom-300: #f6b07e;
+  --color-bloom-400: #f18a4e;
+  --color-bloom-500: #e8692a;
+  --color-bloom-600: #cc4f17;
+  --color-bloom-700: #a83c10;
+  --color-bloom-800: #862c0b;
+  --color-bloom-900: #661e07;
+
+  /* Warm Neutrals */
+  --color-warm-50: #fafaf7;
+  --color-warm-100: #f4f3ee;
+  --color-warm-200: #e8e7de;
+  --color-warm-300: #d5d3c7;
+  --color-warm-400: #b8b6a5;
+  --color-warm-500: #959382;
+  --color-warm-600: #737162;
+  --color-warm-700: #535144;
+  --color-warm-800: #33322a;
+  --color-warm-900: #1a1a14;
+
+  /* Status colors */
+  --color-success: #3a8569;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+
+  /* Fonts */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* Animations */
+  --animate-fade-in: fade-in 0.2s ease-out;
+  --animate-slide-up: slide-up 0.25s ease-out;
+  --animate-scale-in: scale-in 0.2s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fafaf7;
+  --foreground: #1a1a14;
+  --sidebar-width: 256px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d5d3c7;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b8b6a5;
+}
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid #3a8569;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
