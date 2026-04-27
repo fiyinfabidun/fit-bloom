@@ -286,7 +286,7 @@ export function AddRecipeModal({ open, onClose, onAdd }: AddRecipeModalProps) {
           <div className="flex gap-2">
             <Button
               type="button"
-              variant="outline"
+              // variant="outline"
               onClick={() => fileInputRef.current?.click()}
               disabled={uploadingImage}
               className="flex-1"
@@ -297,7 +297,7 @@ export function AddRecipeModal({ open, onClose, onAdd }: AddRecipeModalProps) {
             {(form.image_url || imagePreview) && !uploadingImage && (
               <Button
                 type="button"
-                variant="outline"
+                // variant="outline"
                 onClick={removeImage}
                 className="text-red-600 hover:text-red-700"
               >
@@ -358,7 +358,7 @@ export function AddRecipeModal({ open, onClose, onAdd }: AddRecipeModalProps) {
           </div>
           <Button
             type="button"
-            variant="outline"
+            // variant="outline"
             size="sm"
             onClick={addDirectionStep}
             className="mt-2"
